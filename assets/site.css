@@ -70,7 +70,7 @@ button:disabled { opacity: .35; cursor: default; }
 .map .tile { cursor: pointer; }
 .map .tile:focus { outline: none; }
 .map .tile:focus-visible > :first-child { filter: brightness(1.25); }
-.map .num { font-size: 17px; fill: #fff; font-family: "Blocky", ui-monospace, monospace; }
+svg .num { font-size: 17px; fill: #fff; font-family: "Blocky", ui-monospace, monospace; }
 .map .zl { font-size: 12px; fill: #fff; opacity: .85; }
 .side { display: grid; gap: 16px; }
 .info { min-height: 110px; }
