@@ -59,7 +59,7 @@ async function bootSong() {
   const d = JSON.parse(document.getElementById("song").textContent);
   const back = ROOT_URL + (location.hash.length > 1 ? location.hash : "");
   if (d.tag !== "members") {
-    return renderSong(root, d, { back, sheet: d.sheet || [], downloads: (d.pdf || []).map(([k, url]) => ({ label: t[k], go: () => { location.href = url.replace("{lang}", LANG); } })) });
+    return renderSong(root, d, { back, downloads: (d.pdf || []).map(([k, url]) => ({ label: t[k], go: () => { location.href = url.replace("{lang}", LANG); } })) });
   }
   let u = null;
   if (location.hash.length > 1) {

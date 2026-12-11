@@ -2,7 +2,6 @@
 "use strict";
 const NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
 const INST_BASE = { harp: 54, bass: 30, guitar: 42, flute: 66, bell: 78, chime: 78, xylophone: 78, iron_xylophone: 54, banjo: 54, bit: 54, didgeridoo: 30 };
-const INST_COLOR = { harp: "#2f6fdb", bass: "#9a5b22", guitar: "#e8e8e8", flute: "#14a3a3", bell: "#f2c12e", chime: "#8fd3ff", xylophone: "#f4efe0", iron_xylophone: "#b9c0c8", banjo: "#d8b13c", bit: "#36c26b", didgeridoo: "#e07b1f" };
 const SVGNS = "http://www.w3.org/2000/svg";
 const ASSETS = document.querySelector("meta[name=assets]")?.content || "/assets";
 
@@ -76,20 +75,11 @@ function renderSong(root, d, opts = {}) {
   const mats = el("section", { class: "card" }, el("h2", { text: t.blocks }), el("p", { class: "note", text: t.blocks_note }), list);
   main.append(mats);
 
-  // 3. the bars
-  const bars = el("section", { class: "card" }, el("h2", { text: t.bars }), el("p", { class: "note", text: t.bars_note }));
-  if (opts.sheet && opts.sheet.length) {
-    const box = el("div", { class: "sheet" });
-    const [narrow, wide] = opts.sheet;   // two bars a line on phones, five on wider screens
-    box.append(el("picture", {}, wide ? el("source", { media: "(min-width: 700px)", srcset: wide }) : null,
-      el("img", { src: narrow, alt: `${t.bars}: ${tr(d.title)}`, loading: "lazy" })));
-    bars.append(box);
-  } else bars.append(el("p", { class: "soon small", text: t.sheet_soon }));
+  // 3. downloads: the blueprint and the sheet music as PDFs (the sheet itself is not shown on the page)
   if (opts.downloads && opts.downloads.length) {
-    bars.append(el("div", { class: "dl" }, el("b", { text: t.downloads }),
-      opts.downloads.map(x => el("button", { class: "alt", text: x.label, onclick: x.go }))));
+    main.append(el("section", { class: "card" }, el("h2", { text: t.downloads }),
+      el("div", { class: "dl" }, opts.downloads.map(x => el("button", { class: "alt", text: x.label, onclick: x.go })))));
   }
-  main.append(bars);
 
   // 4. the blueprint
   main.append(blueprint(d, name));
@@ -115,11 +105,12 @@ function mapOf(d) {
     const img = b => sv("image", { href: `${ASSETS}/tex/${b}.png`, width: S, height: S, preserveAspectRatio: "none" });
     if (c.k === 0) g.append(img(d.blocks[c.a]));
     else if (c.k === 1) {
-      const inst = d.inst_of[d.blocks[c.a]];
+      // the clicks on top; bottom right, the block under it (its sprite), which sets the sound
       g.append(img("note_block"),
-        sv("rect", { x: 2, y: S - 7, width: S - 4, height: 5, fill: INST_COLOR[inst] || "#888", stroke: "#000", "stroke-width": 1 }),
-        sv("rect", { x: 4, y: 4, width: S - 8, height: S - 13, fill: "rgba(0,0,0,.62)", rx: 2 }),
-        Object.assign(sv("text", { x: S / 2, y: 20, "text-anchor": "middle", class: "num" }), { textContent: String(c.b) }));
+        sv("rect", { x: 3, y: 2, width: S - 6, height: 16, fill: "rgba(0,0,0,.62)", rx: 2 }),
+        Object.assign(sv("text", { x: S / 2, y: 16, "text-anchor": "middle", class: "num" }), { textContent: String(c.b) }),
+        sv("rect", { x: S - 14, y: S - 14, width: 13, height: 13, fill: "#000" }),
+        sv("image", { href: `${ASSETS}/tex/${d.blocks[c.a]}.png`, x: S - 13, y: S - 13, width: 11, height: 11, preserveAspectRatio: "none" }));
     } else if (c.k === 2) {
       g.append(img("smooth_stone"), sv("path", { d: `M${S / 2} 5 L${S - 8} 17 L${S / 2 + 4} 17 L${S / 2 + 4} 25 L${S / 2 - 4} 25 L${S / 2 - 4} 17 L8 17 Z`, fill: "#c0392b", stroke: "#5a0f0a", "stroke-width": 1 }));
       for (let i = 0; i < c.a; i++) g.append(sv("circle", { cx: 7 + i * 6, cy: S - 4, r: 2, fill: "#fff", stroke: "#000", "stroke-width": .8 }));
@@ -261,8 +252,7 @@ function legend(d, name) {
   const seen = new Set();
   for (const [base, inst] of Object.entries(d.inst_of)) {
     if (seen.has(inst)) continue; seen.add(inst);
-    ul.append(el("li", {}, el("span", { class: "sw", style: `background:${INST_COLOR[inst] || "#888"}` }),
-      el("img", { src: `${ASSETS}/blocks/${base}.png`, alt: "", width: 24, height: 24 }),
+    ul.append(el("li", {}, el("img", { src: `${ASSETS}/blocks/${base}.png`, alt: "", width: 24, height: 24 }),
       el("span", { text: t.inst_on(t.inst[inst] || inst, name(base)) })));
   }
   return el("div", { class: "card inner" }, el("h3", { text: t.legend }), ul,

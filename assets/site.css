@@ -3,12 +3,13 @@
 @font-face { font-family: "Blocky"; src: url(fonts/monocraft.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Blocky"; src: url(fonts/dotgothic16-ja.woff2) format("woff2"); font-display: swap;
   unicode-range: U+3000-30FF, U+FF00-FFEF, U+4E00-9FFF; }
-:root { color-scheme: light dark; --bg: light-dark(#ffffff, #121612); --ink: light-dark(#1b1f1a, #e8ece4);
-  --soft: light-dark(#5b6457, #a3ad9d); --line: light-dark(#dfe4da, #2a3228); --panel: light-dark(#f4f7f1, #1a2019);
+/* the page is a very dark red, close to black (Danny, 2026-12-11); the light values are for the printed blueprint */
+:root { color-scheme: dark; --bg: light-dark(#ffffff, #150808); --ink: light-dark(#1b1f1a, #f2e9e7);
+  --soft: light-dark(#5b6457, #bba7a4); --line: light-dark(#dfe4da, #3a1a18); --panel: light-dark(#f4f7f1, #200d0c);
   --grass: light-dark(#5e9c3b, #3f6e27); --red: #d42a1e; --gold: #c99a06;
   /* redstone dust: unpowered at rest, powered on hover (Minecraft's own two ends of the scale) */
-  --dust: light-dark(#8c1d12, #6b1109); --dust-on: #ff2b0a;
-  --glow: 0 0 14px 1px rgb(255 43 10 / .45); }
+  --dust: light-dark(#8c1d12, #7e1710); --dust-on: #ff2b0a;
+  --glow: 0 0 0 1px var(--dust-on), 0 0 14px 1px rgb(255 43 10 / .45); }
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Hiragino Sans", "Yu Gothic UI", sans-serif; overflow-x: clip; }
@@ -41,7 +42,7 @@ a.brand:hover img, a.brand:focus-visible img { filter: drop-shadow(0 0 5px rgb(2
 .lock { width: 14px; height: 14px; flex: none; vertical-align: -2px; }
 .video { aspect-ratio: 16 / 9; background: #000; background-clip: padding-box; border: 2px solid var(--dust); border-radius: 3px; overflow: hidden; }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
-.soon { height: 100%; display: grid; place-items: center; color: #cfd6ca; background: repeating-linear-gradient(45deg, #1d241b 0 18px, #222a20 18px 36px); }
+.soon { height: 100%; display: grid; place-items: center; color: #d8c9c6; background: repeating-linear-gradient(45deg, #1c0b0a 0 18px, #241110 18px 36px); }
 .soon.small { height: auto; display: block; color: var(--soft); background: none; }
 .lockcard { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
 .lockcard .lock { width: 56px; height: 56px; color: var(--gold); }
@@ -50,9 +51,7 @@ a.brand:hover img, a.brand:focus-visible img { filter: drop-shadow(0 0 5px rgb(2
 .mats img { image-rendering: pixelated; flex: none; }
 .mats .n { margin-left: auto; font-size: 20px; white-space: nowrap; }
 .mats.opt { margin-top: 10px; opacity: .85; }
-.sheet { display: grid; gap: 12px; background: #fff; border-radius: 6px; padding: 8px; }
-.sheet img { width: 100%; height: auto; display: block; }
-.dl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.dl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 button { font: 600 15px system-ui, sans-serif; min-height: 40px; padding: 0 14px; border-radius: 3px; border: 2px solid var(--dust); background: var(--ink); color: var(--bg); cursor: pointer; }
 button.alt { background: var(--bg); color: var(--ink); }
 button[aria-current=true] { background: var(--red); border-color: var(--dust-on); color: #fff; }
@@ -82,7 +81,6 @@ button:disabled { opacity: .35; cursor: default; }
 .info .where { color: var(--soft); font-size: 14px; font-family: "Blocky", ui-monospace, monospace; }
 .legend { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
 .legend li { display: flex; gap: 8px; align-items: center; font-size: 15px; }
-.legend .sw { width: 14px; height: 14px; border-radius: 2px; border: 1px solid #000; flex: none; }
 .legend img { image-rendering: pixelated; }
 /* apex */
 .search { width: 100%; max-width: 560px; font: 17px system-ui, sans-serif; padding: 10px 14px; border: 2px solid var(--dust); border-radius: 3px; background: var(--bg); color: var(--ink); margin: 0 0 16px; }
@@ -99,19 +97,12 @@ button:disabled { opacity: .35; cursor: default; }
 .coffee { margin-top: 22px; color: var(--soft); }
 footer { color: var(--soft); font-size: 13px; border-top: 1px solid var(--line); }
 .lockcard .notice { grid-column: 1 / -1; }
-/* outlines are redstone dust lying on the floor, drawn by logo.py from Minecraft's dust textures:
-   one dust pixel is 2 CSS px, the band 4 deep, set 4 px out so the line runs where the border was */
-.card, .video, .map, button, .search, .songs a, .notice:not(.ok) { border-image: url(dust-rest-light.png) 16 / 8px / 4px repeat; }
-@media (prefers-color-scheme: dark) {
-  .card, .video, .map, button, .search, .songs a, .notice:not(.ok) { border-image-source: url(dust-rest-dark.png); }
-}
-.notice.bad, button[aria-current=true] { border-image-source: url(dust-lit.png); }
-/* the dust lights up: pointing (where there is a pointer), keyboard focus, and a tap */
-.card, .video, .map, button, .search, .songs a, .notice { transition: box-shadow .12s; }
+/* solid redstone outlines light up: pointing (where there is a pointer), keyboard focus, and a tap */
+.card, .video, .map, button, .search, .songs a, .notice { transition: border-color .12s, box-shadow .12s; }
 @media (hover: hover) {
-  .card:hover, .video:hover, .map:hover, button:not(:disabled):hover, .search:hover, .songs a:hover, .notice:not(.ok):hover { border-image-source: url(dust-lit.png); box-shadow: var(--glow); }
+  .card:hover, .video:hover, .map:hover, button:not(:disabled):hover, .search:hover, .songs a:hover, .notice:hover { border-color: var(--dust-on); box-shadow: var(--glow); }
 }
-button:not(:disabled):active, .songs a:active, .search:focus, .songs a:focus-visible, button:focus-visible { border-image-source: url(dust-lit.png); box-shadow: var(--glow); }
+button:not(:disabled):active, .songs a:active, .search:focus, .songs a:focus-visible, button:focus-visible { border-color: var(--dust-on); box-shadow: var(--glow); }
 button:focus-visible { outline: none; }
 .card .card:hover { box-shadow: none; }
 /* printable blueprint (blueprint.pdf) */
@@ -126,5 +117,5 @@ body.print { font-size: 11pt; background: #fff; color: #111; color-scheme: light
 .print .pbar figcaption b { font-family: "Blocky", monospace; color: #111; font-size: 12pt; }
 .print .map { padding: 2px; border-radius: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .print .map { background: #6b8f4e; border: 0; }
-.print .card { border-width: 1px; border-image: none; }
+.print .card { border-width: 1px; }
 .print .brand { color: #111; }
