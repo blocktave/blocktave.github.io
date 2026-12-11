@@ -1,15 +1,15 @@
-/* Blocktave. White page, dark ink, grass green, redstone red; Monocraft for titles and numbers
-   (DotGothic16 for Japanese), the system font for reading. */
+/* Blocktave. A very dark grey page; the note block's wood browns for outlines and highlights (Danny,
+   2026-12-11); Monocraft for titles and numbers (DotGothic16 for Japanese), the system font for reading. */
 @font-face { font-family: "Blocky"; src: url(fonts/monocraft.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Blocky"; src: url(fonts/dotgothic16-ja.woff2) format("woff2"); font-display: swap;
   unicode-range: U+3000-30FF, U+FF00-FFEF, U+4E00-9FFF; }
-/* the page is a very dark red, close to black (Danny, 2026-12-11); the light values are for the printed blueprint */
-:root { color-scheme: dark; --bg: light-dark(#ffffff, #150808); --ink: light-dark(#1b1f1a, #f2e9e7);
-  --soft: light-dark(#5b6457, #bba7a4); --line: light-dark(#dfe4da, #3a1a18); --panel: light-dark(#f4f7f1, #200d0c);
-  --grass: light-dark(#5e9c3b, #3f6e27); --red: #d42a1e; --gold: #c99a06;
-  /* redstone dust: unpowered at rest, powered on hover (Minecraft's own two ends of the scale) */
-  --dust: light-dark(#8c1d12, #7e1710); --dust-on: #ff2b0a;
-  --glow: 0 0 0 1px var(--dust-on), 0 0 14px 1px rgb(255 43 10 / .45); }
+/* the light values are for the printed blueprint */
+:root { color-scheme: dark; --bg: light-dark(#ffffff, #151515); --ink: light-dark(#1b1f1a, #efe9e4);
+  --soft: light-dark(#5b6457, #aaa29b); --line: light-dark(#dfe4da, #2e2b29); --panel: light-dark(#f4f7f1, #1e1c1b);
+  --grass: light-dark(#5e9c3b, #3f6e27); --wood: #945d41; --gold: #c99a06; --bad: #c4483a;
+  /* outlines: the note block's dark wood at rest, the light wood of its top when lit */
+  --edge: light-dark(#7b5039, #5a3420); --edge-on: #d88a62;
+  --glow: 0 0 0 1px var(--edge-on), 0 0 14px 1px rgb(216 138 98 / .4); }
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Hiragino Sans", "Yu Gothic UI", sans-serif; overflow-x: clip; }
@@ -26,13 +26,13 @@ a { color: inherit; text-underline-offset: 3px; }
 .back:hover { color: var(--ink); }
 .brand { display: flex; width: fit-content; gap: 10px; align-items: center; font-size: 17px; letter-spacing: 1px; color: var(--ink); text-decoration: none; margin: 0 0 12px; }
 .brand img { display: block; transition: filter .15s; }
-a.brand:hover img, a.brand:focus-visible img { filter: drop-shadow(0 0 5px rgb(255 43 10 / .8)); }
+a.brand:hover img, a.brand:focus-visible img { filter: drop-shadow(0 0 5px rgb(216 138 98 / .8)); }
 .facts { display: flex; gap: 24px; flex-wrap: wrap; }
 .facts div { white-space: nowrap; }
 .facts b { display: block; font-size: 28px; line-height: 1.1; }
 .facts span { color: var(--soft); font-size: 14px; }
 .stack { display: grid; gap: 24px; max-width: 1180px; margin: 0 auto; }
-.card { background: var(--panel); border: 2px solid var(--dust); border-radius: 3px; padding: 16px 18px; }
+.card { background: var(--panel); border: 2px solid var(--edge); border-radius: 3px; padding: 16px 18px; }
 .card.inner { background: var(--bg); }
 .note { font-size: 14px; color: var(--soft); }
 .small { font-size: 14px; }
@@ -40,9 +40,9 @@ a.brand:hover img, a.brand:focus-visible img { filter: drop-shadow(0 0 5px rgb(2
 .badge.f { background: var(--grass); color: #fff; }
 .badge.m { background: var(--gold); color: #1b1300; }
 .lock { width: 14px; height: 14px; flex: none; vertical-align: -2px; }
-.video { aspect-ratio: 16 / 9; background: #000; background-clip: padding-box; border: 2px solid var(--dust); border-radius: 3px; overflow: hidden; }
+.video { aspect-ratio: 16 / 9; background: #000; background-clip: padding-box; border: 2px solid var(--edge); border-radius: 3px; overflow: hidden; }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
-.soon { height: 100%; display: grid; place-items: center; color: #d8c9c6; background: repeating-linear-gradient(45deg, #1c0b0a 0 18px, #241110 18px 36px); }
+.soon { height: 100%; display: grid; place-items: center; color: #cfc9c4; background: repeating-linear-gradient(45deg, #1a1a1a 0 18px, #202020 18px 36px); }
 .soon.small { height: auto; display: block; color: var(--soft); background: none; }
 .lockcard { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
 .lockcard .lock { width: 56px; height: 56px; color: var(--gold); }
@@ -52,11 +52,11 @@ a.brand:hover img, a.brand:focus-visible img { filter: drop-shadow(0 0 5px rgb(2
 .mats .n { margin-left: auto; font-size: 20px; white-space: nowrap; }
 .mats.opt { margin-top: 10px; opacity: .85; }
 .dl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-button { font: 600 15px system-ui, sans-serif; min-height: 40px; padding: 0 14px; border-radius: 3px; border: 2px solid var(--dust); background: var(--ink); color: var(--bg); cursor: pointer; }
+button { font: 600 15px system-ui, sans-serif; min-height: 40px; padding: 0 14px; border-radius: 3px; border: 2px solid var(--edge); background: var(--ink); color: var(--bg); cursor: pointer; }
 button.alt { background: var(--bg); color: var(--ink); }
-button[aria-current=true] { background: var(--red); border-color: var(--dust-on); color: #fff; }
+button[aria-current=true] { background: var(--wood); border-color: var(--edge-on); color: #fff; }
 button:disabled { opacity: .35; cursor: default; }
-:focus-visible { outline: 3px solid var(--dust-on); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--edge-on); outline-offset: 2px; }
 .bars { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 14px; }
 .bars button { min-height: 34px; min-width: 38px; padding: 0 6px; font: 15px "Blocky", ui-monospace, monospace; }
 .bars .part { font-size: 14px; color: var(--soft); margin: 0 2px 0 10px; }
@@ -67,7 +67,7 @@ button:disabled { opacity: .35; cursor: default; }
 .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .nav b { font-size: 21px; }
 .nav span { color: var(--soft); font-size: 14px; }
-.map { background: var(--grass); border: 2px solid var(--dust); border-radius: 3px; padding: 6px; }
+.map { background: var(--grass); border: 2px solid var(--edge); border-radius: 3px; padding: 6px; }
 .map svg { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .map image { image-rendering: pixelated; }
 .map .tile { cursor: pointer; }
@@ -83,26 +83,26 @@ button:disabled { opacity: .35; cursor: default; }
 .legend li { display: flex; gap: 8px; align-items: center; font-size: 15px; }
 .legend img { image-rendering: pixelated; }
 /* apex */
-.search { width: 100%; max-width: 560px; font: 17px system-ui, sans-serif; padding: 10px 14px; border: 2px solid var(--dust); border-radius: 3px; background: var(--bg); color: var(--ink); margin: 0 0 16px; }
+.search { width: 100%; max-width: 560px; font: 17px system-ui, sans-serif; padding: 10px 14px; border: 2px solid var(--edge); border-radius: 3px; background: var(--bg); color: var(--ink); margin: 0 0 16px; }
 .search:focus { outline: none; }
 .songs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(17em, 1fr)); }
-.songs a { display: grid; gap: 4px; padding: 14px 16px; border: 2px solid var(--dust); border-radius: 3px; background: var(--panel); text-decoration: none; height: 100%; }
+.songs a { display: grid; gap: 4px; padding: 14px 16px; border: 2px solid var(--edge); border-radius: 3px; background: var(--panel); text-decoration: none; height: 100%; }
 .songs a:focus-visible { outline: none; }
 .songs b { font: 700 19px/1.25 "Blocky", ui-monospace, monospace; }
 .songs .by, .songs .meta { color: var(--soft); font-size: 14px; }
 .songs .meta { font-family: "Blocky", ui-monospace, monospace; }
-.notice { padding: 10px 14px; border-radius: 3px; border: 2px solid var(--dust); display: flex; gap: 8px; align-items: center; width: fit-content; max-width: 100%; }
+.notice { padding: 10px 14px; border-radius: 3px; border: 2px solid var(--edge); display: flex; gap: 8px; align-items: center; width: fit-content; max-width: 100%; }
 .notice.ok { border-color: var(--gold); }
-.notice.bad { border-color: var(--dust-on); }
+.notice.bad { border-color: var(--bad); }
 .coffee { margin-top: 22px; color: var(--soft); }
 footer { color: var(--soft); font-size: 13px; border-top: 1px solid var(--line); }
 .lockcard .notice { grid-column: 1 / -1; }
 /* solid redstone outlines light up: pointing (where there is a pointer), keyboard focus, and a tap */
 .card, .video, .map, button, .search, .songs a, .notice { transition: border-color .12s, box-shadow .12s; }
 @media (hover: hover) {
-  .card:hover, .video:hover, .map:hover, button:not(:disabled):hover, .search:hover, .songs a:hover, .notice:hover { border-color: var(--dust-on); box-shadow: var(--glow); }
+  .card:hover, .video:hover, .map:hover, button:not(:disabled):hover, .search:hover, .songs a:hover, .notice:hover { border-color: var(--edge-on); box-shadow: var(--glow); }
 }
-button:not(:disabled):active, .songs a:active, .search:focus, .songs a:focus-visible, button:focus-visible { border-color: var(--dust-on); box-shadow: var(--glow); }
+button:not(:disabled):active, .songs a:active, .search:focus, .songs a:focus-visible, button:focus-visible { border-color: var(--edge-on); box-shadow: var(--glow); }
 button:focus-visible { outline: none; }
 .card .card:hover { box-shadow: none; }
 /* printable blueprint (blueprint.pdf) */
