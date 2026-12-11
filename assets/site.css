@@ -8,8 +8,7 @@
   --soft: light-dark(#5b6457, #aaa29b); --line: light-dark(#dfe4da, #2e2b29); --panel: light-dark(#f4f7f1, #1e1c1b);
   --grass: light-dark(#5e9c3b, #3f6e27); --wood: #945d41; --gold: #c99a06; --bad: #c4483a;
   /* outlines: the note block's dark wood at rest, the light wood of its top when lit */
-  --edge: light-dark(#7b5039, #5a3420); --edge-on: #d88a62;
-  --glow: 0 0 0 1px var(--edge-on), 0 0 14px 1px rgb(216 138 98 / .4); }
+  --edge: light-dark(#7b5039, #5a3420); --edge-on: #d88a62; }
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Hiragino Sans", "Yu Gothic UI", sans-serif; overflow-x: clip; }
@@ -23,10 +22,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .top { border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: end; justify-content: space-between; }
 .top .by { color: var(--soft); margin: 0; }
 .back { display: block; width: fit-content; margin-bottom: 10px; color: var(--soft); text-decoration: none; }
-.back:hover { color: var(--ink); }
 .brand { display: flex; width: fit-content; gap: 10px; align-items: center; font-size: 17px; letter-spacing: 1px; color: var(--ink); text-decoration: none; margin: 0 0 12px; }
-.brand img { display: block; transition: filter .15s; }
-a.brand:hover img, a.brand:focus-visible img { filter: drop-shadow(0 0 5px rgb(216 138 98 / .8)); }
+.brand img { display: block; }
 .facts { display: flex; gap: 24px; flex-wrap: wrap; }
 .facts div { white-space: nowrap; }
 .facts b { display: block; font-size: 28px; line-height: 1.1; }
@@ -72,7 +69,7 @@ button:disabled { opacity: .35; cursor: default; }
 .map image { image-rendering: pixelated; }
 .map .tile { cursor: pointer; }
 .map .tile:focus { outline: none; }
-.map .tile:focus > :first-child, .map .tile:hover > :first-child { filter: brightness(1.25); }
+.map .tile:focus-visible > :first-child { filter: brightness(1.25); }
 .map .num { font-size: 17px; fill: #fff; font-family: "Blocky", ui-monospace, monospace; }
 .map .zl { font-size: 12px; fill: #fff; opacity: .85; }
 .side { display: grid; gap: 16px; }
@@ -97,14 +94,9 @@ button:disabled { opacity: .35; cursor: default; }
 .coffee { margin-top: 22px; color: var(--soft); }
 footer { color: var(--soft); font-size: 13px; border-top: 1px solid var(--line); }
 .lockcard .notice { grid-column: 1 / -1; }
-/* solid redstone outlines light up: pointing (where there is a pointer), keyboard focus, and a tap */
-.card, .video, .map, button, .search, .songs a, .notice { transition: border-color .12s, box-shadow .12s; }
-@media (hover: hover) {
-  .card:hover, .video:hover, .map:hover, button:not(:disabled):hover, .search:hover, .songs a:hover, .notice:hover { border-color: var(--edge-on); box-shadow: var(--glow); }
-}
-button:not(:disabled):active, .songs a:active, .search:focus, .songs a:focus-visible, button:focus-visible { border-color: var(--edge-on); box-shadow: var(--glow); }
+/* no hover or tap effects (Danny, 2026-12-11); only keyboard focus lights an outline, plainly */
+.search:focus, .songs a:focus-visible, button:focus-visible { border-color: var(--edge-on); }
 button:focus-visible { outline: none; }
-.card .card:hover { box-shadow: none; }
 /* printable blueprint (blueprint.pdf) */
 @page { size: A4; margin: 10mm; }
 body.print { font-size: 11pt; background: #fff; color: #111; color-scheme: light; }

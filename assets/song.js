@@ -33,7 +33,7 @@ function songFacts(d) {
     el("div", {}, el("b", { text: num(len) }), el("span", { text: t.blocks_long })));
 }
 
-// The logo and name, linking to the song list. The logo's redstone glows when you point at it.
+// The logo and name, linking to the song list.
 function brand(href) {
   return el("a", { class: "brand", href }, el("img", { src: `${ASSETS}/logo-32.png`, srcset: `${ASSETS}/logo-64.png 2x, ${ASSETS}/logo-96.png 3x`, alt: "", width: 32, height: 32 }), "BLOCKTAVE");
 }
