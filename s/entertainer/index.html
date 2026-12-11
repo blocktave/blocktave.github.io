@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Entertainer · Blocktave</title>
+<meta name="description" content="The Entertainer: a Minecraft note block build (members blueprint).">
+<meta name="root" content="/">
+<meta name="assets" content="/assets">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/blocks/note_block.png">
+</head>
+<body>
+<div id="app"><noscript><p class="band">Blocktave needs JavaScript to show this page.</p></noscript></div>
+<script type="application/json" id="song">{"v": 1, "slug": "entertainer", "tag": "members", "year": "test", "title": {"en": "The Entertainer", "es": "The Entertainer", "pt": "The Entertainer", "ja": "ジ・エンターテイナー", "ru": "The Entertainer"}, "by": {"en": "Scott Joplin, 1902", "es": "Scott Joplin, 1902", "pt": "Scott Joplin, 1902", "ja": "スコット・ジョプリン(1902年)", "ru": "Скотт Джоплин, 1902"}, "credit": "Score: Mutopia Project, public domain typesetting of the 1902 edition", "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263", "youtube": null, "seconds": 140.2, "notes": 1515, "zmin": -1, "zmax": 1402}</script>
+<script src="/assets/i18n.js"></script>
+<script src="/assets/song.js"></script>
+<script src="/assets/app.js"></script>
+<script>bootSong().catch(e => { document.getElementById("app").append(el("p", { class: "notice bad band", text: String(e) })); });</script>
+</body>
+</html>
