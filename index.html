@@ -9,7 +9,9 @@
 <meta name="assets" content="/assets">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="icon" href="/assets/blocks/note_block.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
 <body>
 <div id="app"><noscript><p class="band">Blocktave needs JavaScript to show this page.</p></noscript></div>
@@ -19,7 +21,7 @@
 <script>(() => {
   const main = el("main", { class: "band stack" });
   document.getElementById("app").replaceChildren(
-    el("header", { class: "band top" }, el("div", {}, el("p", { class: "brand", text: "BLOCKTAVE" }),
+    el("header", { class: "band top" }, el("div", {}, brand(location.pathname + location.hash),
       el("h1", { text: t.all_songs }), el("p", { id: "lead", class: "by", text: t.tagline }))), main);
   bootApex(main).catch(e => { main.append(el("p", { class: "notice bad", text: String(e) })); });
 })();</script>

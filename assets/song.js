@@ -34,12 +34,18 @@ function songFacts(d) {
     el("div", {}, el("b", { text: num(len) }), el("span", { text: t.blocks_long })));
 }
 
+// The logo and name, linking to the song list. The logo's redstone glows when you point at it.
+function brand(href) {
+  return el("a", { class: "brand", href }, el("img", { src: `${ASSETS}/logo.svg`, alt: "", width: 32, height: 32 }), "BLOCKTAVE");
+}
+
 function renderSong(root, d, opts = {}) {
   const name = b => tr(d.names[b]) || b;
   document.title = `${tr(d.title)} · Blocktave`;
   root.replaceChildren();
   root.append(el("header", { class: "band top" },
     el("div", {},
+      brand(opts.back || ROOT),
       opts.back ? el("a", { class: "back", href: opts.back, text: "← " + t.back }) : null,
       el("p", { class: "badge " + (d.tag === "members" ? "m" : "f"), text: d.tag === "members" ? t.members : t.free }),
       el("h1", { text: tr(d.title) }),
@@ -68,17 +74,15 @@ function renderSong(root, d, opts = {}) {
       el("span", { class: "nm", text: name(b) }), el("span", { class: "n", text: num(n) })));
   }
   const mats = el("section", { class: "card" }, el("h2", { text: t.blocks }), el("p", { class: "note", text: t.blocks_note }), list);
-  if (d.floor) {
-    mats.append(el("ul", { class: "mats opt" }, el("li", {}, el("img", { src: `${ASSETS}/blocks/${d.floor[0]}.png`, alt: "", width: 40, height: 40 }),
-      el("span", { class: "nm", text: `${name(d.floor[0])} · ${t.floor}` }), el("span", { class: "n", text: num(d.floor[1]) }))));
-  }
   main.append(mats);
 
   // 3. the bars
   const bars = el("section", { class: "card" }, el("h2", { text: t.bars }), el("p", { class: "note", text: t.bars_note }));
   if (opts.sheet && opts.sheet.length) {
     const box = el("div", { class: "sheet" });
-    for (const src of opts.sheet) box.append(el("img", { src, alt: `${t.bars}: ${tr(d.title)}`, loading: "lazy" }));
+    const [narrow, wide] = opts.sheet;   // two bars a line on phones, five on wider screens
+    box.append(el("picture", {}, wide ? el("source", { media: "(min-width: 700px)", srcset: wide }) : null,
+      el("img", { src: narrow, alt: `${t.bars}: ${tr(d.title)}`, loading: "lazy" })));
     bars.append(box);
   } else bars.append(el("p", { class: "soon small", text: t.sheet_soon }));
   if (opts.downloads && opts.downloads.length) {
@@ -136,19 +140,20 @@ function mapOf(d) {
     return g;
   }
 
-  function draw(svg, i, onPick, uid = "f", print = false) {
-    const [zlo, zhi] = zRange(i);
-    const H = zhi - zlo + 1;
-    svg.setAttribute("viewBox", `0 0 ${cols * S + G} ${H * S}`);
-    svg.setAttribute("aria-label", `${t.blueprint}, ${t.bar} ${d.first_bar + i}`);
+  // rows zlo..zhi (south up). opts: onPick (tap a square), uid (floor pattern id), print (plain floor),
+  // labels (z numbers in a gutter on the right; default on)
+  function drawRange(svg, zlo, zhi, opts = {}) {
+    const { onPick = null, uid = "f", print = false, labels = true } = opts;
+    const H = zhi - zlo + 1, W = cols * S + (labels ? G : 0);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H * S}`);
     svg.replaceChildren();
-    const defs = sv("defs", {}, sv("pattern", { id: uid, width: S, height: S, patternUnits: "userSpaceOnUse" },
-      sv("image", { href: `${ASSETS}/tex/${floorTex}.png`, width: S, height: S, preserveAspectRatio: "none" })));
-    svg.append(print ? sv("rect", { x: 0, y: 0, width: cols * S, height: H * S, fill: "#f3efe6", stroke: "#bbb" })
-      : defs, print ? "" : sv("rect", { x: 0, y: 0, width: cols * S, height: H * S, fill: `url(#${uid})` }));
+    if (print) svg.append(sv("rect", { x: 0, y: 0, width: cols * S, height: H * S, fill: "#f3efe6", stroke: "#bbb" }));
+    else svg.append(sv("defs", {}, sv("pattern", { id: uid, width: S, height: S, patternUnits: "userSpaceOnUse" },
+        sv("image", { href: `${ASSETS}/tex/${floorTex}.png`, width: S, height: S, preserveAspectRatio: "none" }))),
+      sv("rect", { x: 0, y: 0, width: cols * S, height: H * S, fill: `url(#${uid})` }));
     for (let z = zlo; z <= zhi; z++) {
       const Y = (zhi - z) * S;
-      if ((z - d.z0) % 2 === 0) {
+      if (labels && (z - d.z0) % 2 === 0) {
         const lab = sv("text", { x: cols * S + 6, y: Y + S / 2 + 5, class: "zl" }); lab.textContent = `z ${z}`; svg.append(lab);
       }
       for (let x = d.xmin - 1; x <= d.xmax + 1; x++) {
@@ -156,9 +161,15 @@ function mapOf(d) {
         if (c) svg.append(tile(c, colOf(x) * S, Y, onPick));
       }
     }
+  }
+
+  function draw(svg, i, onPick, uid = "f", print = false) {
+    const [zlo, zhi] = zRange(i);
+    drawRange(svg, zlo, zhi, { onPick, uid, print });
+    svg.setAttribute("aria-label", `${t.blueprint}, ${t.bar} ${d.first_bar + i}`);
     return [zlo, zhi];
   }
-  return { nbars, zRange, partOf, partName, draw };
+  return { nbars, zRange, partOf, partName, draw, drawRange, S, cols, colOf };
 }
 
 function blueprint(d, name) {
@@ -224,7 +235,8 @@ function renderPrint(root, d) {
   const name = b => tr(d.names[b]) || b;
   const M = mapOf(d);
   root.replaceChildren(el("section", { class: "pcover" },
-    el("p", { class: "brand", text: "BLOCKTAVE" }), el("h1", { text: tr(d.title) }), el("p", { class: "by", text: tr(d.by) }),
+    el("p", { class: "brand" }, el("img", { src: `${ASSETS}/logo.svg`, alt: "", width: 32, height: 32 }), "BLOCKTAVE"),
+    el("h1", { text: tr(d.title) }), el("p", { class: "by", text: tr(d.by) }),
     songFacts(d),
     el("h2", { text: t.blocks }),
     el("ul", { class: "mats" }, d.counts.map(([b, n]) => el("li", {}, el("img", { src: `${ASSETS}/blocks/${b}.png`, alt: "", width: 32, height: 32 }),
