@@ -36,7 +36,7 @@ function songFacts(d) {
 
 // The logo and name, linking to the song list. The logo's redstone glows when you point at it.
 function brand(href) {
-  return el("a", { class: "brand", href }, el("img", { src: `${ASSETS}/logo.svg`, alt: "", width: 32, height: 32 }), "BLOCKTAVE");
+  return el("a", { class: "brand", href }, el("img", { src: `${ASSETS}/logo-32.png`, srcset: `${ASSETS}/logo-64.png 2x, ${ASSETS}/logo-96.png 3x`, alt: "", width: 32, height: 32 }), "BLOCKTAVE");
 }
 
 function renderSong(root, d, opts = {}) {
@@ -235,7 +235,7 @@ function renderPrint(root, d) {
   const name = b => tr(d.names[b]) || b;
   const M = mapOf(d);
   root.replaceChildren(el("section", { class: "pcover" },
-    el("p", { class: "brand" }, el("img", { src: `${ASSETS}/logo.svg`, alt: "", width: 32, height: 32 }), "BLOCKTAVE"),
+    el("p", { class: "brand" }, el("img", { src: `${ASSETS}/logo-256.png`, alt: "", width: 32, height: 32 }), "BLOCKTAVE"),
     el("h1", { text: tr(d.title) }), el("p", { class: "by", text: tr(d.by) }),
     songFacts(d),
     el("h2", { text: t.blocks }),
