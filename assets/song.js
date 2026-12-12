@@ -1,7 +1,8 @@
 // Blocktave song page: video, blocks needed, the bars, the blueprint. Needs i18n.js.
 "use strict";
 const NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
-const INST_BASE = { harp: 54, bass: 30, guitar: 42, flute: 66, bell: 78, chime: 78, xylophone: 78, iron_xylophone: 54, banjo: 54, bit: 54, didgeridoo: 30 };
+const INST_BASE = { harp: 54, bass: 30, guitar: 42, flute: 66, bell: 78, chime: 78, xylophone: 78, iron_xylophone: 54, banjo: 54, bit: 54, didgeridoo: 30, basedrum: 54, snare: 54 };
+const DRUMS = new Set(["basedrum", "snare"]);   // unpitched: only the clicks are shown
 const SVGNS = "http://www.w3.org/2000/svg";
 const ASSETS = document.querySelector("meta[name=assets]")?.content || "/assets";
 
@@ -23,7 +24,7 @@ function sv(tag, attrs = {}, ...kids) {
 }
 function mmss(s) { s = Math.round(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
 function num(n) { return n.toLocaleString(LANG === "en" ? "en-GB" : LANG); }
-function pitch(inst, note) { const m = INST_BASE[inst] + note; return `${NOTE_NAMES[m % 12]}${Math.floor(m / 12) - 1}`; }
+function pitch(inst, note) { if (DRUMS.has(inst)) return ""; const m = INST_BASE[inst] + note; return `${NOTE_NAMES[m % 12]}${Math.floor(m / 12) - 1}`; }
 
 function songFacts(d) {
   const len = d.zmax - d.zmin + 1;
@@ -75,7 +76,7 @@ function renderSong(root, d, opts = {}) {
   const mats = el("section", { class: "card" }, el("h2", { text: t.blocks }), el("p", { class: "note", text: t.blocks_note }), list);
   main.append(mats);
 
-  // 3. downloads: the blueprint and the sheet music as PDFs (the sheet itself is not shown on the page)
+  // 3. downloads: the blueprint PDFs (no sheet music on the site: Danny, 2026-12-12)
   if (opts.downloads && opts.downloads.length) {
     main.append(el("section", { class: "card" }, el("h2", { text: t.downloads }),
       el("div", { class: "dl" }, opts.downloads.map(x => el("button", { class: "alt", text: x.label, onclick: x.go })))));
@@ -87,14 +88,15 @@ function renderSong(root, d, opts = {}) {
 
 // The strip as bars: cells by position, bar ranges, and an SVG drawing of one bar.
 function mapOf(d) {
-  const spb = d.spb, nbars = Math.ceil(d.rows / spb);
+  const spb = d.spb, starts = d.bars || [...Array(Math.ceil(d.rows / spb)).keys()].map(i => i * spb);
+  const nbars = starts.length, end = i => (i + 1 < nbars ? starts[i + 1] : d.rows);   // bars may differ in length
   const cells = new Map();
   for (let i = 0; i < d.cells.length; i += 5) {
     const [x, z, k, a, b] = d.cells.slice(i, i + 5);
     cells.set(`${x},${z}`, { x, z, k, a, b });
   }
-  const zRange = i => [i === 0 ? d.z0 - 1 : d.z0 + 1 + 2 * spb * i, Math.min(d.zmax, d.z0 + 2 * spb * (i + 1))];
-  const partOf = i => { let p = null; for (const [lab, st] of d.parts) if (st <= i * spb) p = lab; return p; };
+  const zRange = i => [i === 0 ? d.z0 - 1 : d.z0 + 1 + 2 * starts[i], Math.min(d.zmax, d.z0 + 2 * end(i))];
+  const partOf = i => { let p = null; for (const [lab, st] of d.parts) if (st <= starts[i]) p = lab; return p; };
   const partName = p => (t.parts[String(p).toLowerCase()] || p);
   const S = 32, G = 40, cols = d.xmax - d.xmin + 3;
   const colOf = x => d.xmax + 1 - x;  // east on the left: you face south, up the map
@@ -196,7 +198,7 @@ function blueprint(d, name) {
     if (c.k === 1) {
       const base = d.blocks[c.a], inst = d.inst_of[base];
       rows.push(el("h3", { text: t.note_on(t.inst[inst] || inst, name(base)) }),
-        el("p", { class: "big", text: `${t.clicks(c.b)} · ${pitch(inst, c.b)}` }),
+        el("p", { class: "big", text: DRUMS.has(inst) ? t.clicks(c.b) : `${t.clicks(c.b)} · ${pitch(inst, c.b)}` }),
         el("p", { class: "where", text: `${name("note_block")}: ${c.x} ${y + 1} ${c.z} · ${name(base)}: ${c.x} ${y} ${c.z}` }));
     } else {
       const nm = c.k === 0 ? d.blocks[c.a] : c.k === 2 ? "repeater" : c.k === 3 ? "redstone_wire" : "stone_button";
