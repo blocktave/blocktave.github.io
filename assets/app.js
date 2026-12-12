@@ -50,7 +50,7 @@ async function bootApex(root) {
     for (const li of ul.children) { const hit = !q || li.dataset.q.includes(q); li.hidden = !hit; shown += hit; }
     none.hidden = shown > 0;
   });
-  if (!u) root.append(el("p", { class: "coffee" }, lockIcon(true), " ", t.coffee + " ",
+  if (!u && cat.songs.some(s => s.tag === "members")) root.append(el("p", { class: "coffee" }, lockIcon(true), " ", t.coffee + " ",
     el("a", { href: "https://ko-fi.com/blocktave", text: "ko-fi.com/blocktave" })));
 }
 
