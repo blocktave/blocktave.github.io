@@ -62,7 +62,7 @@ function renderSong(root, d, opts = {}) {
   if (opts.locked) {
     main.append(el("section", { class: "card lockcard" }, lockIcon(true),
       el("div", {}, el("h2", { text: t.locked }),
-        el("p", {}, t.coffee + " ", el("a", { href: "https://buymeacoffee.com/blocktave", text: "buymeacoffee.com/blocktave" })),
+        el("p", {}, t.coffee + " ", el("a", { href: "https://ko-fi.com/blocktave", text: "ko-fi.com/blocktave" })),
         el("p", { class: "note", text: t.have_link }))));
     return;
   }
