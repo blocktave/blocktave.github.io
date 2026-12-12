@@ -1,7 +1,7 @@
 // Blocktave song page: video, blocks needed, the bars, the blueprint. Needs i18n.js.
 "use strict";
 const NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
-const INST_BASE = { harp: 54, bass: 30, guitar: 42, flute: 66, bell: 78, chime: 78, xylophone: 78, iron_xylophone: 54, banjo: 54, bit: 54, didgeridoo: 30, basedrum: 54, snare: 54 };
+const INST_BASE = { harp: 54, bass: 30, guitar: 42, flute: 66, bell: 78, chime: 78, xylophone: 78, iron_xylophone: 54, banjo: 54, bit: 54, didgeridoo: 30, basedrum: 54, snare: 54, cow_bell: 66, trumpet: 54, trumpet_exposed: 54, trumpet_weathered: 42, trumpet_oxidized: 42 };
 const DRUMS = new Set(["basedrum", "snare"]);   // unpitched: only the clicks are shown
 const SVGNS = "http://www.w3.org/2000/svg";
 const ASSETS = document.querySelector("meta[name=assets]")?.content || "/assets";
