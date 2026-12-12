@@ -51,7 +51,7 @@ async function bootApex(root) {
     none.hidden = shown > 0;
   });
   if (!u) root.append(el("p", { class: "coffee" }, lockIcon(true), " ", t.coffee + " ",
-    el("a", { href: "https://buymeacoffee.com/blocktave", text: "buymeacoffee.com/blocktave" })));
+    el("a", { href: "https://ko-fi.com/blocktave", text: "ko-fi.com/blocktave" })));
 }
 
 async function bootSong() {
